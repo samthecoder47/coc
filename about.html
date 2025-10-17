@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me - Samuel Terefe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+ 
+        :root {
+            --primary-color: #6c63ff;
+            --secondary-color: #4a44c9;
+            --dark-color: #2a2a3c;
+            --light-color: #f5f5f7;
+            --text-color: #333;
+            --text-light: #777;
+            --transition: all 0.3s ease;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background-color: #000;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .footer {
+                padding: 15px 0;
+            }
+            
+            .footer p {
+                font-size: 0.8rem;
+            }
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-color);
+            background: transparent;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Amharic Welcome Section - Keep colorful */
+        .amharic-welcome {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            color: white;
+            margin-top: 100px;
+        }
+
+        .amharic-message {
+            font-size: 2.2rem;
+            font-weight: 600;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 2.2rem;
+            background-color: #ffeb3b;
+            margin-left: 5px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* About Section */
+        .about {
+            margin-top: 100px;
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-color);
+            display: inline-block;
+            position: relative;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 4px;
+            background: var(--dark-color);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 600px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+
+        .about-text h4 {
+            font-size: 1.3rem;
+            margin: 25px 0 15px;
+            color: var(--dark-color);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 25px;
+            background: var(--dark-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            margin-top: 20px;
+            margin-right: 10px;
+        }
+
+        .btn:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+        }
+
+        .btn-cv {
+            background: #28a745;
+        }
+
+        .btn-cv:hover {
+            background: #218838;
+        }
+
+        .btn-read {
+            background: #17a2b8;
+        }
+
+        .btn-read:hover {
+            background: #138496;
+        }
+
+        /* Button Container */
+        .button-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        /* CV Modal Styles */
+        .cv-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 10000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cv-modal.active {
+            display: flex;
+        }
+
+        .cv-modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .cv-modal-header {
+            background: var(--dark-color);
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cv-modal-header h3 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .cv-modal-body {
+            padding: 0;
+            height: 70vh;
+        }
+
+        .cv-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .cv-alternative {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .cv-alternative i {
+            font-size: 3rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .cv-alternative p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        /* Back Button - Keep colorful */
+        .back-btn {
+            margin-bottom: 30px;
+        }
+
+        .back-btn a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(108, 99, 255, 0.1);
+            border-radius: 25px;
+            transition: var(--transition);
+        }
+
+        .back-btn a:hover {
+            background: rgba(108, 99, 255, 0.2);
+            transform: translateX(-5px);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about {
+                margin-top: 80px;
+            }
+
+            .amharic-message {
+                font-size: 1.8rem;
+            }
+
+            .cursor {
+                height: 1.8rem;
+            }
+
+            .button-container {
+                flex-direction: column;
+            }
+
+            .btn {
+                margin-right: 0;
+                justify-content: center;
+            }
+
+            .cv-modal-content {
+                width: 95%;
+                height: 80vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Samuel Terefe</a>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="portfolio.html">Project</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- About Section -->
+    <section class="about">
+        <div class="container">
+            <div class="back-btn">
+                <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            </div>
+            
+            <!-- Amharic Welcome Message - Keep colorful -->
+            <div class="amharic-welcome">
+                <div class="amharic-message" id="amharicWelcome">
+                    <!-- Message will be typed here by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="section-title">
+                <h2>About Me</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="sami love.jpg" alt="Samuel Terefe">
+                </div>
+                
+                <div class="about-text">
+                    <h3>Hello! I'm Samuel Terefe</h3>
+                    <p>I'm a passionate 3rd year Computer Science student at the University of Gondar, Ethiopia. I have a strong interest in web development and am currently focusing on frontend technologies.</p>
+                    
+                    <h4>My Journey</h4>
+                    <p>My journey in computer science began with a curiosity about how technology works. Through my studies at the University of Gondar, I've developed a solid foundation in programming principles and web technologies.</p>
+                    
+                    <h4>My Goals</h4>
+                    <p>My goal is to become a skilled web developer and contribute to innovative projects that solve real-world problems. I'm always eager to learn new technologies and take on challenging projects.</p>
+                    
+                    <h4>Education</h4>
+                    <p><strong>University of Gondar</strong><br>
+                    Bachelor of Science in Computer Science<br>
+                    Expected Graduation: 2026<br>
+                    Current Year: 3rd Year</p>
+                    
+                    <!-- Button Container with all buttons -->
+                    <div class="button-container">
+                        <a href="contact.html" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Get In Touch
+                        </a>
+                        <a href="Samuel_Terefe_CV.pdf" download class="btn btn-cv">
+                            <i class="fas fa-download"></i> Download CV
+                        </a>
+                        <button class="btn btn-read" onclick="openCVModal()">
+                            <i class="fas fa-eye"></i> Read CV Online
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CV Modal -->
+    <div class="cv-modal" id="cvModal">
+        <div class="cv-modal-content">
+            <div class="cv-modal-header">
+                <h3>Samuel Terefe - Curriculum Vitae</h3>
+                <button class="close-modal" onclick="closeCVModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cv-modal-body">
+                <!-- PDF Viewer -->
+                <iframe src="Samuel_Terefe_CV.pdf" class="cv-iframe" id="cvIframe"></iframe>
+                
+                <!-- Alternative content if PDF doesn't load -->
+                <div class="cv-alternative" id="cvAlternative" style="display: none;">
+                    <i class="fas fa-file-pdf"></i>
+                    <h4>CV Preview Not Available</h4>
+                    <p>Your browser may not support PDF preview. Please download the CV to view it.</p>
+                    <a href="Samuel_Terefe_CV.pdf" download class="btn btn-cv">
+                        <i class="fas fa-download"></i> Download CV
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Samuel Terefe - 3rd Year CS Student | Designed by Samuel Terefe</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+
+        // Amharic welcome message typing animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const amharicWelcome = document.getElementById('amharicWelcome');
+            const message = "Welcome to About Page!";
+            
+            let i = 0;
+            function typeWriter() {
+                if (i < message.length) {
+                    amharicWelcome.innerHTML = message.substring(0, i + 1) + '<span class="cursor"></span>';
+                    i++;
+                    setTimeout(typeWriter, 100);
+                } else {
+                    // Remove cursor when typing is complete
+                    amharicWelcome.innerHTML = message;
+                }
+            }
+            
+            // Start typing animation after a short delay
+            setTimeout(typeWriter, 500);
+
+            // Check if PDF can be displayed
+            checkPDFSupport();
+        });
+
+        // CV Modal Functions
+        function openCVModal() {
+            document.getElementById('cvModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCVModal() {
+            document.getElementById('cvModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('cvModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCVModal();
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeCVModal();
+            }
+        });
+
+        // Check if browser supports PDF preview
+        function checkPDFSupport() {
+            const iframe = document.getElementById('cvIframe');
+            const alternative = document.getElementById('cvAlternative');
+            
+            iframe.onerror = function() {
+                iframe.style.display = 'none';
+                alternative.style.display = 'block';
+            };
+            
+            // Additional check for mobile browsers
+            if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+                // Mobile devices might have issues with PDF preview
+                setTimeout(function() {
+                    if (iframe.contentDocument && iframe.contentDocument.body.innerHTML === '') {
+                        iframe.style.display = 'none';
+                        alternative.style.display = 'block';
+                    }
+                }, 2000);
+            }
+        }
+        
+    </script>
+</body>
+</html>

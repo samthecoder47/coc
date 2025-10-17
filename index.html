@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Samuel Terefe - Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            /* Bootstrap Colors */
+            --bs-primary: #0d6efd;
+            --bs-secondary: #6c757d;
+            --bs-success: #198754;
+            --bs-info: #0dcaf0;
+            --bs-warning: #ffc107;
+            --bs-danger: #dc3545;
+            --bs-light: #f8f9fa;
+            --bs-dark: #212529;
+            
+            /* React Colors */
+            --react-blue: #61dafb;
+            --react-dark: #20232a;
+            --react-light: #f7f7f7;
+            
+            /* Custom Colors */
+            --primary-color: #0d6efd;
+            --secondary-color: #0a58ca;
+            --accent-color: #61dafb;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+            --text-color: #212529;
+            --text-light: #6c757d;
+            --transition: all 0.3s ease;
+        }
+
+        /* Countdown overlay styles - FULL OPAQUE so underlying page is NOT visible */
+        #countdownOverlay {
+            position: fixed;
+            inset: 0;
+            background: var(--react-dark);   /* solid cover color (changeable) */
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999; /* very high so it fully covers everything */
+            flex-direction: column;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        /* when hidden, fade out */
+        #countdownOverlay[aria-hidden="true"] {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .countdown-box {
+            text-align: center;
+            user-select: none;
+            padding: 18px 28px;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.03);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .count-number {
+            font-size: 7.2rem;
+            font-weight: 800;
+            letter-spacing: -4px;
+            color: var(--react-blue);
+            text-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            transition: transform 0.25s ease, opacity 0.25s ease;
+            line-height: 1;
+        }
+
+        .count-number.bounce {
+            transform: scale(1.12);
+            opacity: 0.98;
+        }
+
+        .count-caption {
+            margin-top: 12px;
+            font-size: 1.05rem;
+            color: #e6eef7;
+        }
+
+        .skip-intro {
+            margin-top: 18px;
+            background: transparent;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.15);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .skip-intro:hover, .skip-intro:focus {
+            background: rgba(255,255,255,0.06);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        /* Footer Styles */
+        .footer {
+            background-color: #000;
+            color: #fff;
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        @media (max-width: 768px) {
+            .footer {
+                padding: 15px 0;
+            }
+            
+            .footer p {
+                font-size: 0.8rem;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Navigation - Bootstrap Inspired */
+        .navbar {
+            background: rgba(248, 249, 250, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(13, 110, 253, 0.1);
+        }
+
+        .navbar.scrolled {
+            padding: 0.7rem 0;
+            background: rgba(248, 249, 250, 0.98);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--bs-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--react-blue);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: var(--bs-dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: linear-gradient(135deg, var(--bs-primary), var(--react-blue));
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--bs-dark);
+        }
+
+        /* Hero Section - React Inspired */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--react-dark) 0%, #2c3e50 100%);
+            position: relative;
+            overflow: hidden;
+            margin-top: 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><polygon fill="rgba(97,218,251,0.05)" points="0,1000 1000,0 1000,1000"/></svg>');
+            /* make sure this pseudo-element doesn't block clicks */
+            pointer-events: none;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            z-index: 3; /* increased so content (and buttons) are above decorative layers */
+            color: white;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .welcome-text {
+            margin-bottom: 2rem;
+        }
+
+        .welcome-text h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Animated Welcome Messages */
+        .welcome-messages {
+            height: 80px;
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-message {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--react-blue);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .welcome-message.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .amharic-message {
+            font-size: 2.2rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            color: var(--react-blue);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        /* Profile Photo in Hero Section - expanded */
+        .hero-photo-container {
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-left: 40px;
+        }
+
+        .profile-photo {
+            width: 340px;   /* expanded circle size */
+            height: 340px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid var(--react-blue);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            transition: var(--transition);
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.03);
+            box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .photo-label {
+            margin-top: 20px;
+            font-weight: 700;
+            color: white;
+            font-size: 1.8rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .photo-subtitle {
+            margin-top: 5px;
+            color: var(--react-blue);
+            font-size: 1.2rem;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Bootstrap Style Buttons - RESTORED to normal anchors */
+        .hero-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: linear-gradient(135deg, var(--bs-primary), var(--bs-info));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            margin-right: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 4; /* ensure the button is above pseudo elements */
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+            /* prevent this decorative layer from blocking pointer events */
+            pointer-events: none;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, var(--bs-info), var(--react-blue));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(13, 110, 253, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--react-blue);
+            color: var(--react-blue);
+        }
+
+        .btn-outline:hover {
+            background: var(--react-blue);
+            color: var(--react-dark);
+        }
+
+        /* Animated Speaking Person Section */
+        .speaking-person-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--bs-light) 0%, #e9ecef 100%);
+            text-align: center;
+            position: relative;
+        }
+
+        /* condensed remaining styles to keep file readable - unchanged behavior */
+        .speaking-person-container{position:relative;display:flex;justify-content:center;align-items:center;gap:50px;margin:40px 0;flex-wrap:wrap}
+        .speaking-person{width:200px;height:300px;position:relative;animation:float 3s ease-in-out infinite}
+        .speaking-head{width:120px;height:120px;background:#ffdbac;border-radius:50%;position:absolute;top:0;left:40px;box-shadow:0 5px 15px rgba(0,0,0,0.1)}
+        .mouth{width:40px;height:15px;background:var(--bs-danger);border-radius:0 0 20px 20px;position:absolute;bottom:25px;left:40px;animation:speak 0.5s ease-in-out infinite alternate}
+        .mouth.speaking{animation:speakFast 0.2s ease-in-out infinite alternate}
+        .eye{width:15px;height:15px;background:var(--bs-dark);border-radius:50%;position:absolute;top:40px}
+        .eye-left{left:30px}.eye-right{right:30px}
+        .speaking-body{width:160px;height:180px;background:linear-gradient(45deg,var(--bs-primary),var(--react-blue));border-radius:80px 80px 20px 20px;position:absolute;top:100px;left:20px;box-shadow:0 10px 25px rgba(0,0,0,0.2)}
+        .speaking-arm{width:30px;height:100px;background:var(--bs-primary);border-radius:15px;position:absolute;top:110px;transform-origin:top center}
+        .speaking-arm-left{left:-10px;animation:wave 2s ease-in-out infinite}
+        .speaking-arm-right{right:-10px;animation:wave 2s ease-in-out infinite .5s}
+        .speech-container{display:flex;gap:30px;max-width:800px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+        .speech-bubble{background:white;padding:25px 30px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,0.15);color:var(--bs-dark);font-weight:600;max-width:350px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;transition:var(--transition);position:relative;flex:1;min-width:300px;border:2px solid transparent}
+        .speech-bubble.active{opacity:1;animation:fadeInUp .5s ease-out}
+        .speech-bubble::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;border-top:15px solid white}
+        .english-bubble{border-color:var(--bs-primary);border-left:5px solid var(--bs-primary)}
+        .amharic-bubble{border-color:var(--bs-warning);border-left:5px solid var(--bs-warning);background:linear-gradient(135deg,#fff,#f8f9fa)}
+        .bubble-title{position:absolute;top:-15px;left:20px;background:var(--bs-primary);color:white;padding:5px 15px;border-radius:15px;font-size:.9rem;font-weight:600}
+        .amharic-bubble .bubble-title{background:var(--bs-warning);color:var(--bs-dark)}
+        .speak-btn{margin-top:30px;padding:15px 40px;font-size:1.2rem;background:linear-gradient(135deg,var(--bs-success),var(--bs-info))}
+        .speak-btn:hover{background:linear-gradient(135deg,var(--bs-info),var(--react-blue))}
+        .speak-btn.speaking{background:linear-gradient(135deg,var(--bs-danger),var(--bs-warning))}
+        .welcome-quote{font-size:1.8rem;color:var(--bs-dark);font-weight:600;margin-bottom:10px}
+        .amharic-quote{font-size:2rem;color:var(--bs-primary);font-weight:600}
+        .floating-elements{position:absolute;width:100%;height:100%;top:0;left:0;overflow:hidden;z-index:1;pointer-events:none}
+        .floating-element{position:absolute;background:rgba(97,218,251,0.1);border-radius:50%;animation:floatRandom 15s infinite linear}
+        @keyframes float{0%,100%{transform:translateY(0px)}50%{transform:translateY(-20px)}}
+        @keyframes floatRandom{0%{transform:translateY(0px) rotate(0deg);opacity:.7}25%{transform:translateY(-30px) translateX(20px) rotate(90deg);opacity:.9}50%{transform:translateY(-60px) translateX(-10px) rotate(180deg);opacity:.7}75%{transform:translateY(-30px) translateX(-20px) rotate(270deg);opacity:.9}100%{transform:translateY(0px) rotate(360deg);opacity:.7}}
+        @keyframes wave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(20deg)}}
+        @keyframes speak{0%{height:10px}100%{height:20px}}
+        @keyframes speakFast{0%{height:5px}100%{height:25px}}
+        @keyframes fadeInUp{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:translateY(0)}}
+        @media (max-width:768px){.nav-links{display:none;position:absolute;top:100%;left:0;width:100%;background:white;flex-direction:column;padding:1rem;box-shadow:0 2px 10px rgba(0,0,0,.1)}.nav-links.active{display:flex}.hamburger{display:block}.hero-content{flex-direction:column;text-align:center;gap:30px}.hero-photo-container{margin-left:0;order:-1}.profile-photo{width:220px;height:220px}.photo-label{font-size:1.5rem}.photo-subtitle{font-size:1rem}.hero h1{font-size:2.5rem}.welcome-message{font-size:1.8rem}.amharic-message{font-size:2rem}.welcome-messages{height:70px}.btn{display:block;width:100%;margin-right:0;margin-bottom:15px}.speaking-person{width:150px;height:250px}.speaking-head{width:90px;height:90px;left:30px}.speaking-body{width:120px;height:150px;left:15px;top:80px}.speech-container{flex-direction:column;align-items:center}.speech-bubble{min-width:280px;max-width:100%}.welcome-quote{font-size:1.5rem}.amharic-quote{font-size:1.7rem}}
+    </style>
+</head>
+<body>
+    <!-- Countdown overlay: OPAQUE so the page beneath is NOT visible -->
+    <div id="countdownOverlay" role="dialog" aria-modal="true" aria-label="Intro countdown" aria-hidden="false">
+        <div class="countdown-box" aria-live="assertive">
+            <div id="countdownNumber" class="count-number">5</div>
+            <div class="count-caption">Welcome — your portfolio will load shortly</div>
+            <button id="skipIntroBtn" class="skip-intro" aria-label="Skip countdown">Skip Intro</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <i class="fab fa-react logo-icon"></i>
+                Samuel Terefe
+            </a>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html">Skills</a></li>
+                <li><a href="portfolio.html">Project</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <!-- Floating Background Elements -->
+        <div class="floating-elements" aria-hidden="true">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="welcome-text">
+                        <h1>Welcome To My Portfolio</h1>
+                        <!-- Animated Welcome Messages -->
+                        <div class="welcome-messages">
+                            <div class="welcome-message amharic-message active" id="message1">
+                                እንኳን ወደ ፎርቶፎሊዬ በሰላም መጡ!
+                            </div>
+                            <div class="welcome-message" id="message2">
+                                Welcome to my portfolio!
+                            </div>
+                            <div class="welcome-message amharic-message" id="message3">
+                                ሰላም ሳሙኤል እባላለሁ!
+                            </div>
+                            <div class="welcome-message" id="message4">
+                                Hello, I'm Samuel!
+                            </div>
+                            <div class="welcome-message amharic-message" id="message5">
+                                እንኳን ደህና መጡ ወዳጀ!
+                            </div>
+                            <div class="welcome-message" id="message6">
+                                Thank you for visiting!
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h1>Hi, I'm <span>Samuel Terefe</span></h1>
+                    <p>A passionate 3rd year Computer Science student at the University of Gondar, Ethiopia. I'm specializing in frontend development with HTML, CSS, and JavaScript.</p>
+                    <div class="hero-btns">
+                        <!-- RESTORED: anchors act normally, no JS modifies them -->
+                        <a href="portfolio.html" class="btn" id="viewWorkBtn">View My Work</a>
+                        <a href="contact.html" class="btn btn-outline" id="contactBtn">Contact Me</a>
+                    </div>
+                </div>
+                
+                <!-- Profile Photo on the Right Side -->
+                <div class="hero-photo-container">
+                    <img src="sami love.jpg" alt="Samuel Terefe" class="profile-photo" id="profilePhoto">
+                    <div class="photo-label">Samuel Terefe</div>
+                    <div class="photo-subtitle">3rd Year Computer Science Student</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animated Speaking Person Section -->
+    <section class="speaking-person-section">
+        <div class="container">
+            <h2 class="welcome-quote">Click below to hear my complete welcome message!</h2>
+            <p class="amharic-quote">ሙሉ የሰላምታ መልዕክቴን ለመስማት ከዚህ በታች ይጫኑ!</p>
+            
+            <div class="speaking-person-container">
+                <div class="speaking-person">
+                    <div class="speaking-head">
+                        <div class="eye eye-left"></div>
+                        <div class="eye eye-right"></div>
+                        <div class="mouth" id="mouth"></div>
+                    </div>
+                    <div class="speaking-body"></div>
+                    <div class="speaking-arm speaking-arm-left"></div>
+                    <div class="speaking-arm speaking-arm-right"></div>
+                </div>
+                
+                <div class="speech-container">
+                    <div class="speech-bubble english-bubble" id="englishBubble">
+                        <div class="bubble-title">English</div>
+                        <div id="englishText">Hello! I'm Samuel Terefe, a passionate 3rd year Computer Science student at University of Gondar. Welcome to my portfolio website where I showcase my skills in web development and programming. Feel free to explore my work and don't hesitate to contact me for collaboration!</div>
+                    </div>
+                    
+                    <div class="speech-bubble amharic-bubble" id="amharicBubble">
+                        <div class="bubble-title">አማርኛ</div>
+                        <div id="amharicText">ሰላም! እኔ ሳሙኤል ተረፈ እባላለሁ፣ በጎንደር ዩኒቨርሲቲ 3ኛ አመት የኮምፒውተር ሳይንስ ተማሪ ነኝ። ወደ የግሌ ፎርቶፎሊዮ ድረገጽ እንኳን በሰላም መጡ። በድረግጽ ልማት እና ፕሮግራሚንግ ላይ ያሉትን ክህሎቶቼ እነግርዎታለሁ። ሥራዎቼን ለማየት ነፃነት ይሰማዎ እና ለመተባበር ለመገናኘት አትዘግዩ!</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn speak-btn" id="speakBtn">
+                <i class="fas fa-volume-up"></i> Click to Hear My Welcome
+            </button>
+        </div>
+    </section>
+    
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Samuel Terefe - 3rd Year CS Student | Designed by Samuel Terefe</p>
+        </div>
+    </footer>
+
+    <script>
+        // COUNTDOWN LOGIC (runs ONLY on reload; overlay is FULL OPAQUE)
+        (function() {
+            const overlay = document.getElementById('countdownOverlay');
+            const numberEl = document.getElementById('countdownNumber');
+            const skipBtn = document.getElementById('skipIntroBtn');
+
+            // Detect navigation type; show countdown only on reloads
+            let shouldShowCountdown = false;
+            try {
+                const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+                if (navEntries && navEntries.length > 0) {
+                    shouldShowCountdown = navEntries[0].type === 'reload';
+                } else if (performance.navigation) {
+                    shouldShowCountdown = performance.navigation.type === 1; // TYPE_RELOAD
+                }
+            } catch (err) {
+                shouldShowCountdown = false;
+            }
+
+            // If not reload (e.g., clicked a site link), hide overlay immediately so page is usable
+            if (!shouldShowCountdown) {
+                overlay.setAttribute('aria-hidden', 'true');
+                setTimeout(() => {
+                    if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+                }, 200);
+                return;
+            }
+
+            // Prevent scrolling while overlay visible
+            document.documentElement.style.overflow = 'hidden';
+            document.body.style.overflow = 'hidden';
+
+            let count = 5;
+            let intervalId = null;
+
+            function startCountdown() {
+                numberEl.classList.add('bounce');
+
+                intervalId = setInterval(() => {
+                    numberEl.classList.remove('bounce');
+                    void numberEl.offsetWidth; // reflow to retrigger
+
+                    count -= 1;
+                    if (count > 0) {
+                        numberEl.textContent = count;
+                        numberEl.classList.add('bounce');
+                    } else {
+                        clearInterval(intervalId);
+                        numberEl.textContent = 'Go!';
+                        numberEl.classList.add('bounce');
+
+                        setTimeout(hideOverlay, 700);
+                    }
+                }, 1000);
+            }
+
+            function hideOverlay() {
+                overlay.setAttribute('aria-hidden', 'true');
+                document.documentElement.style.overflow = '';
+                document.body.style.overflow = '';
+                setTimeout(() => {
+                    if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+                }, 650);
+            }
+
+            skipBtn.addEventListener('click', function() {
+                if (intervalId) clearInterval(intervalId);
+                hideOverlay();
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && overlay && overlay.getAttribute('aria-hidden') === 'false') {
+                    if (intervalId) clearInterval(intervalId);
+                    hideOverlay();
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', function() {
+                setTimeout(startCountdown, 300);
+            });
+        })();
+
+
+        // Mobile menu toggle (unchanged)
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Welcome messages rotation
+        let currentMessage = 0;
+        const messages = document.querySelectorAll('.welcome-message');
+        
+        function rotateMessages() {
+            messages[currentMessage].classList.remove('active');
+            currentMessage = (currentMessage + 1) % messages.length;
+            messages[currentMessage].classList.add('active');
+        }
+        setInterval(rotateMessages, 5000);
+
+        // Initial typing animation for first message
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstMessage = document.getElementById('message1');
+            const originalText = firstMessage.textContent;
+            firstMessage.textContent = '';
+            let i = 0;
+            function typeWriter() {
+                if (i < originalText.length) {
+                    firstMessage.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, 50);
+                }
+            }
+            typeWriter();
+        });
+
+        // Speaking person functionality (unchanged)
+        const speakBtn = document.getElementById('speakBtn');
+        const mouth = document.getElementById('mouth');
+        const englishBubble = document.getElementById('englishBubble');
+        const amharicBubble = document.getElementById('amharicBubble');
+        const completeEnglishMessage = "Hello! I'm Samuel Terefe, a passionate 3rd year Computer Science student at University of Gondar. Welcome to my portfolio website where I showcase my skills in web development and programming. Feel free to explore my work and don't hesitate to contact me for collaboration!";
+        let isSpeaking = false;
+        let speechInstance = null;
+        speakBtn.addEventListener('click', function() {
+            if (!isSpeaking) {
+                isSpeaking = true;
+                speakBtn.classList.add('speaking');
+                speakBtn.innerHTML = '<i class="fas fa-stop"></i> Click to Stop';
+                englishBubble.classList.add('active');
+                amharicBubble.classList.add('active');
+                mouth.classList.add('speaking');
+                if ('speechSynthesis' in window) {
+                    speechInstance = new SpeechSynthesisUtterance();
+                    speechInstance.text = completeEnglishMessage;
+                    speechInstance.rate = 0.9;
+                    speechInstance.pitch = 1;
+                    speechInstance.onend = function() { stopSpeaking(); };
+                    speechSynthesis.speak(speechInstance);
+                } else {
+                    setTimeout(() => { stopSpeaking(); }, 8000);
+                }
+            } else {
+                stopSpeaking();
+            }
+        });
+        function stopSpeaking() {
+            isSpeaking = false;
+            speakBtn.classList.remove('speaking');
+            speakBtn.innerHTML = '<i class="fas fa-volume-up"></i> Click to Hear My Welcome';
+            mouth.classList.remove('speaking');
+            englishBubble.classList.remove('active');
+            amharicBubble.classList.remove('active');
+            if (speechSynthesis.speaking) { speechSynthesis.cancel(); }
+        }
+
+        // Profile photo error handling - try alternate filename and then placeholder
+        (function() {
+            const profilePhoto = document.getElementById('profilePhoto');
+            profilePhoto.addEventListener('error', function() {
+                if (!this.dataset.triedAlt) {
+                    this.dataset.triedAlt = '1';
+                    this.src = 'sami-love.jpg';
+                } else if (!this.dataset.triedPlaceholder) {
+                    this.dataset.triedPlaceholder = '1';
+                    this.src = 'https://via.placeholder.com/340/0d6efd/ffffff?text=Samuel+Terefe';
+                    this.alt = 'Samuel Terefe - Profile Photo';
+                }
+            });
+        })();
+
+        // Logging
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Buttons restored: View My Work -> portfolio.html, Contact Me -> contact.html');
+        });
+
+    </script>
+</body>
+</html>

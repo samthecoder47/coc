@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills - Samuel Terefe</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+      
+        :root {
+            --react-color: #61dafb;
+            --bootstrap-color: #7952b3;
+            --html-color: #e34f26;
+            --css-color: #1572b6;
+            --js-color: #f7df1e;
+            --responsive-color: #20c997;
+            --design-color: #dc3545;
+            --problem-color: #6f42c1;
+            --dark-color: #2a2a3c;
+            --light-color: #f8f9fa;
+            --text-color: #333;
+            --text-light: #777;
+            --transition: all 0.3s ease;
+        }
+/* Footer Styles */
+.footer {
+    background-color: #000;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+@media (max-width: 768px) {
+    .footer {
+        padding: 15px 0;
+    }
+    
+    .footer p {
+        font-size: 0.8rem;
+    }
+}
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--react-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--react-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* Simple Welcome Section - Only Message */
+        .skills-welcome {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--react-color), var(--bootstrap-color));
+            border-radius: 10px;
+            color: white;
+            margin-top: 100px;
+        }
+
+        .skills-message {
+            font-size: 2.2rem;
+            font-weight: 600;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 3px;
+            height: 2.2rem;
+            background-color: #ffeaa7;
+            margin-left: 5px;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Colorful Skills Section */
+        .skills-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 3rem;
+            color: white;
+            display: inline-block;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--react-color), var(--bootstrap-color));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            backdrop-filter: blur(10px);
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Color-specific card styles */
+        .skill-card.react { border-color: var(--react-color); }
+        .skill-card.react::before { background: var(--react-color); }
+
+        .skill-card.bootstrap { border-color: var(--bootstrap-color); }
+        .skill-card.bootstrap::before { background: var(--bootstrap-color); }
+
+        .skill-card.html { border-color: var(--html-color); }
+        .skill-card.html::before { background: var(--html-color); }
+
+        .skill-card.css { border-color: var(--css-color); }
+        .skill-card.css::before { background: var(--css-color); }
+
+        .skill-card.js { border-color: var(--js-color); }
+        .skill-card.js::before { background: var(--js-color); }
+
+        .skill-card.responsive { border-color: var(--responsive-color); }
+        .skill-card.responsive::before { background: var(--responsive-color); }
+
+        .skill-card.design { border-color: var(--design-color); }
+        .skill-card.design::before { background: var(--design-color); }
+
+        .skill-card.problem { border-color: var(--problem-color); }
+        .skill-card.problem::before { background: var(--problem-color); }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 20px;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.05);
+        }
+
+        .react-icon { color: var(--react-color); }
+        .bootstrap-icon { color: var(--bootstrap-color); }
+        .html-icon { color: var(--html-color); }
+        .css-icon { color: var(--css-color); }
+        .js-icon { color: var(--js-color); }
+        .responsive-icon { color: var(--responsive-color); }
+        .design-icon { color: var(--design-color); }
+        .problem-icon { color: var(--problem-color); }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .skill-card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .skill-level {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 12px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            border-radius: 10px;
+            width: 0;
+            transition: width 1s ease;
+        }
+
+        /* Color-specific progress bars */
+        .react-progress { background: var(--react-color); }
+        .bootstrap-progress { background: var(--bootstrap-color); }
+        .html-progress { background: var(--html-color); }
+        .css-progress { background: var(--css-color); }
+        .js-progress { background: var(--js-color); }
+        .responsive-progress { background: var(--responsive-color); }
+        .design-progress { background: var(--design-color); }
+        .problem-progress { background: var(--problem-color); }
+
+        .back-btn {
+            margin-bottom: 30px;
+        }
+
+        .back-btn a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .back-btn a:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 1rem;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .skills-welcome {
+                margin-top: 80px;
+            }
+
+            .skills-message {
+                font-size: 1.8rem;
+            }
+
+            .cursor {
+                height: 1.8rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">Samuel Terefe</a>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="skills.html" class="active">Skills</a></li>
+                <li><a href="portfolio.html">Project</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Skills Section -->
+    <section class="skills-section">
+        <div class="container">
+            <div class="back-btn">
+                <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
+            </div>
+            
+            <!-- Simple Welcome Message Only -->
+            <div class="skills-welcome">
+                <div class="skills-message" id="skillsWelcome">
+                    <!-- Message will be typed here by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="section-title">
+                <h2>My Skills</h2>
+            </div>
+            
+            <div class="skills-grid">
+                <!-- React Skill -->
+                <div class="skill-card react">
+                    <div class="skill-icon react-icon">
+                        <i class="fab fa-react"></i>
+                    </div>
+                    <h3>React.js</h3>
+                    <p>Building dynamic user interfaces with React components, hooks, and modern development practices.</p>
+                    <div class="skill-level">
+                        <div class="skill-progress react-progress" data-width="80"></div>
+                    </div>
+                    <span>80%</span>
+                </div>
+                
+                <!-- Bootstrap Skill -->
+                <div class="skill-card bootstrap">
+                    <div class="skill-icon bootstrap-icon">
+                        <i class="fab fa-bootstrap"></i>
+                    </div>
+                    <h3>Bootstrap</h3>
+                    <p>Creating responsive, mobile-first websites with Bootstrap's powerful grid system and components.</p>
+                    <div class="skill-level">
+                        <div class="skill-progress bootstrap-progress" data-width="85"></div>
+                    </div>
+                    <span>85%</span>
+                </div>
+                
+                <div class="skill-card html">
+                    <div class="skill-icon html-icon">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <h3>HTML5</h3>
+                    <p>Proficient in creating semantic, accessible HTML structure for modern websites and applications.</p>
+                    <div class="skill-level">
+                        <div class="skill-progress html-progress" data-width="90"></div>
+                    </div>
+                    <span>90%</span>
+                </div>
+                
+                <div class="skill-card css">
+                    <div class="skill-icon css-icon">
+                        <i class="fab fa-css3-alt"></i>
+                    </div>
+                    <h3>CSS3</h3>
+                    <p>Skilled in styling websites with CSS, including Flexbox, Grid, animations, and responsive design.</p>
+                    <div class="skill-level">
+                        <div class="skill-progress css-progress" data-width="85"></div>
+                    </div>
+                    <span>85%</span>
+                </div>
+                
+                <div class="skill-card js">
+                    <div class="skill-icon js-icon">
+                        <i class="fab fa-js-square"></i>
+                    </div>
+                    <h3>JavaScript</h3>
+                    <p>Knowledge of JavaScript fundamentals, DOM manipulation, and building interactive web experiences.</p>
+                    <div class="skill-level">
+                        <div class="skill-progress js-progress" data-width="80"></div>
+                    </div>
+                    <span>80%</span>
+                </div>
+                
+                <div class="skill-card responsive">
+                    <div class="skill-icon responsive-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Responsive Design</h3>
+                    <p>Creating websites that work perfectly on all devices - desktop, tablet, and mobile.</p>
+                    <div class="skill-level">
+                        <div class="skill-progress responsive-progress" data-width="85"></div>
+                    </div>
+                    <span>85%</span>
+                </div>
+                
+                <div class="skill-card design">
+                    <div class="skill-icon design-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Graphic Design</h3>
+                    <p>Creating visually appealing designs, logos, and branding materials using industry-standard tools.</p>
+                    <div class="skill-level">
+                        <div class="skill-progress design-progress" data-width="75"></div>
+                    </div>
+                    <span>75%</span>
+                </div>
+                
+                <div class="skill-card problem">
+                    <div class="skill-icon problem-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Problem-Solving</h3>
+                    <p>Adept at breaking down complex problems and developing systematic, efficient computational solutions.</p>
+                    <div class="skill-level">
+                        <div class="skill-progress problem-progress" data-width="85"></div>
+                    </div>
+                    <span>85%</span>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Footer Section -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 Samuel Terefe - 3rd Year CS Student | Designed by Samuel Terefe</p>
+    </div>
+</footer>
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelector('.nav-links').classList.remove('active');
+            });
+        });
+
+        // Animate skill bars
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillBars = document.querySelectorAll('.skill-progress');
+            
+            skillBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                setTimeout(() => {
+                    bar.style.width = width + '%';
+                }, 300);
+            });
+
+            // Skills welcome message typing animation
+            const skillsWelcome = document.getElementById('skillsWelcome');
+            const message = "Welcome to Skills Page!";
+            
+            let i = 0;
+            function typeWriter() {
+                if (i < message.length) {
+                    skillsWelcome.innerHTML = message.substring(0, i + 1) + '<span class="cursor"></span>';
+                    i++;
+                    setTimeout(typeWriter, 100);
+                } else {
+                    // Remove cursor when typing is complete
+                    skillsWelcome.innerHTML = message;
+                }
+            }
+            
+            // Start typing animation after a short delay
+            setTimeout(typeWriter, 500);
+        });
+        
+    </script>
+</body>
+</html>

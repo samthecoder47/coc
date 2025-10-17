@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects - Samuel Terefe</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+ 
+
+    :root {
+      --react-primary: #61dafb;
+      --react-secondary: #21a1c4;
+      --bootstrap-primary: #7952b3;
+      --bootstrap-secondary: #5a3d8a;
+      --success-color: #198754;
+      --info-color: #0dcaf0;
+      --warning-color: #ffc107;
+      --danger-color: #dc3545;
+      --dark-color: #2a2a3c;
+      --light-color: #f8f9fa;
+      --text-color: #333;
+      --text-light: #6c757d;
+      --transition: all 0.3s ease;
+    }
+/* Footer Styles */
+.footer {
+    background-color: #000;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    margin-top: 50px;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+@media (max-width: 768px) {
+    .footer {
+        padding: 15px 0;
+    }
+    
+    .footer p {
+        font-size: 0.8rem;
+    }
+}
+    body {
+      background-color: var(--light-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    /* Back Button */
+    .back-btn {
+      margin-bottom: 30px;
+      margin-top: 20px;
+    }
+
+    .back-btn a {
+      color: var(--bootstrap-primary);
+      text-decoration: none;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 5px;
+      background: rgba(121, 82, 179, 0.1);
+      transition: var(--transition);
+    }
+
+    .back-btn a:hover {
+      background: rgba(121, 82, 179, 0.2);
+      text-decoration: none;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: white;
+      padding: 1rem 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--bootstrap-primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--dark-color);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--bootstrap-primary);
+      color: white;
+    }
+
+    .hamburger {
+      display: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+    }
+
+    /* Projects Welcome Section - React Colors */
+    .projects-welcome {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: linear-gradient(135deg, var(--react-primary), var(--react-secondary));
+      border-radius: 10px;
+      color: white;
+      margin-top: 100px;
+      box-shadow: 0 5px 15px rgba(97, 218, 251, 0.3);
+    }
+
+    .projects-message {
+      font-size: 2.2rem;
+      font-weight: 600;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 2.2rem;
+      background-color: #ffeaa7;
+      margin-left: 5px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Portfolio */
+    .portfolio {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--dark-color);
+      display: inline-block;
+      position: relative;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      width: 70px;
+      height: 4px;
+      background: var(--bootstrap-primary);
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+    }
+
+    .portfolio-item {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+      border-top: 4px solid var(--bootstrap-primary);
+    }
+
+    .portfolio-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .portfolio-icon {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 4rem;
+    }
+
+    /* Different colors for each portfolio item */
+    .portfolio-item:nth-child(1) .portfolio-icon {
+      background: linear-gradient(135deg, var(--bootstrap-primary), var(--bootstrap-secondary));
+    }
+    
+    .portfolio-item:nth-child(2) .portfolio-icon {
+      background: linear-gradient(135deg, var(--react-primary), var(--react-secondary));
+    }
+    
+    .portfolio-item:nth-child(3) .portfolio-icon {
+      background: linear-gradient(135deg, var(--success-color), #157347);
+    }
+    
+    .portfolio-item:nth-child(4) .portfolio-icon {
+      background: linear-gradient(135deg, var(--info-color), #0aa2c0);
+    }
+    
+    .portfolio-item:nth-child(5) .portfolio-icon {
+      background: linear-gradient(135deg, var(--warning-color), #e0a800);
+    }
+    
+    .portfolio-item:nth-child(6) .portfolio-icon {
+      background: linear-gradient(135deg, var(--danger-color), #b02a37);
+    }
+
+    .portfolio-content {
+      padding: 30px;
+    }
+
+    .portfolio-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: var(--dark-color);
+    }
+
+    .portfolio-content p {
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: var(--bootstrap-primary);
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .btn:hover {
+      background: var(--bootstrap-secondary);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--react-primary);
+      margin-left: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: var(--react-secondary);
+    }
+
+    /* Hidden detail box */
+    .portfolio-details {
+      display: none;
+      background: #f8f9ff;
+      padding: 25px;
+      margin-top: 20px;
+      border-left: 4px solid var(--bootstrap-primary);
+      border-radius: 8px;
+      color: var(--dark-color);
+      animation: fadeIn 0.4s ease-in-out;
+      box-shadow: 0 2px 10px rgba(108, 99, 255, 0.1);
+    }
+
+    .portfolio-details h4 {
+      margin-bottom: 15px;
+      color: var(--bootstrap-primary);
+      font-size: 1.3rem;
+    }
+
+    .portfolio-details p {
+      color: var(--text-color);
+      margin-bottom: 15px;
+    }
+
+    .project-features {
+      margin: 20px 0;
+    }
+
+    .project-features h5 {
+      color: var(--dark-color);
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    .project-features ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .project-features li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+      position: relative;
+      padding-left: 25px;
+    }
+
+    .project-features li:before {
+      content: "✓";
+      color: var(--bootstrap-primary);
+      font-weight: bold;
+      position: absolute;
+      left: 0;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .tech-tag {
+      background: var(--bootstrap-primary);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .close-btn {
+      color: var(--bootstrap-primary);
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-top: 15px;
+      display: inline-block;
+      font-weight: 500;
+      padding: 5px 15px;
+      border: 1px solid var(--bootstrap-primary);
+      border-radius: 5px;
+      transition: var(--transition);
+    }
+
+    .close-btn:hover {
+      background: var(--bootstrap-primary);
+      color: white;
+      text-decoration: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Contact CTA */
+    .contact-cta {
+      text-align: center;
+      margin-top: 60px;
+      padding: 40px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      background: linear-gradient(135deg, rgba(97, 218, 251, 0.1), rgba(121, 82, 179, 0.1));
+      border: 1px solid rgba(121, 82, 179, 0.2);
+    }
+
+    .contact-cta p {
+      color: var(--text-light);
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 1rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hamburger {
+        display: block;
+      }
+
+      .projects-welcome {
+        margin-top: 80px;
+      }
+
+      .projects-message {
+        font-size: 1.8rem;
+      }
+
+      .cursor {
+        height: 1.8rem;
+      }
+
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .portfolio-details {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">Samuel Terefe</a>
+      <div class="hamburger">
+        <i class="fas fa-bars"></i>
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="portfolio.html" class="active">Project</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Portfolio -->
+  <section class="portfolio">
+    <div class="container">
+      <div class="back-btn">
+        <a href="index.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
+      </div>
+      
+      <!-- Projects Welcome Message -->
+      <div class="projects-welcome">
+        <div class="projects-message" id="projectsWelcome">
+          <!-- Message will be typed here by JavaScript -->
+        </div>
+      </div>
+      
+      <div class="section-title">
+        <h2>My Projects</h2>
+      </div>
+
+      <div class="portfolio-grid">
+        <!-- Student Portal Project -->
+        <div class="portfolio-item">
+          <div class="portfolio-icon"><i class="fas fa-user-graduate"></i></div>
+          <div class="portfolio-content">
+            <h3>Student Portal System</h3>
+            <p>A comprehensive student registration and management portal with responsive design.</p>
+            <button class="btn" onclick="showDetails('studentPortal')">View Details</button>
+            <div id="studentPortal" class="portfolio-details">
+              <h4>Student Portal System</h4>
+              <p>A fully functional student portal that allows users to register, login, and manage student information through an intuitive interface.</p>
+              
+              <div class="project-features">
+                <h5>Key Features:</h5>
+                <ul>
+                  <li>Student registration with form validation</li>
+                  <li>User authentication system</li>
+                  <li>Responsive design for all devices</li>
+                  <li>Student data management</li>
+                  <li>Clean and modern user interface</li>
+                  <li>Interactive form elements</li>
+                </ul>
+              </div>
+
+              <div class="project-tech">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Responsive Design</span>
+                <span class="tech-tag">Form Validation</span>
+                <span class="tech-tag">UI/UX Design</span>
+              </div>
+
+              <p><strong>My Role:</strong> Full-stack developer - designed and implemented the entire application from frontend to functionality.</p>
+              <p><strong>Challenges:</strong> Implementing secure form validation and creating a responsive layout that works seamlessly across different screen sizes.</p>
+              <p><strong>Outcome:</strong> Successfully built a functional student portal that demonstrates strong web development skills and attention to user experience.</p>
+              
+              <div style="margin-top: 15px;">
+                <a href="https://sami-cs-student-portal.netlify.app/" class="btn" target="_blank">Live Demo</a>
+              </div>
+              
+              <span class="close-btn" onclick="closeDetails('studentPortal')">Close Details</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 1: Academic Projects -->
+        <div class="portfolio-item">
+          <div class="portfolio-icon"><i class="fas fa-laptop-code"></i></div>
+          <div class="portfolio-content">
+            <h3>Academic Projects</h3>
+            <p>University assignments and learning projects to build my skills in web development.</p>
+            <button class="btn" onclick="showDetails('details1')">View Details</button>
+            <div id="details1" class="portfolio-details">
+              <h4>Academic Projects Overview</h4>
+              <p>A collection of projects developed during my Computer Science studies at University of Gondar, focusing on practical application of web development concepts.</p>
+              
+              <div class="project-features">
+                <h5>Projects Included:</h5>
+                <ul>
+                  <li>Student Portfolio Website</li>
+                  <li>Form Validation Systems</li>
+                  <li>Interactive Web Pages</li>
+                  <li>Basic E-commerce Layout</li>
+                  <li>Responsive Design Exercises</li>
+                  <li>Scientific Calculator Application</li>
+                </ul>
+              </div>
+
+              <div class="project-tech">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript</span>
+                <span class="tech-tag">Responsive Design</span>
+                <span class="tech-tag">Bootstrap</span>
+              </div>
+
+              <p><strong>Learning Outcomes:</strong> Through these academic projects, I've strengthened my understanding of web development fundamentals and developed problem-solving skills for real-world challenges.</p>
+              
+              <div style="margin-top: 15px;">
+                <a href="https://samthecoder47.github.io/cualculator/" class="btn btn-secondary" target="_blank">
+                  <i class="fas fa-calculator"></i> View Calculator Project
+                </a>
+              </div>
+              
+              <span class="close-btn" onclick="closeDetails('details1')">Close Details</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 2: Learning Journey -->
+        <div class="portfolio-item">
+          <div class="portfolio-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="portfolio-content">
+            <h3>Learning Journey</h3>
+            <p>Building foundational knowledge in computer science principles and web technologies.</p>
+            <button class="btn" onclick="showDetails('details2')">View Details</button>
+            <div id="details2" class="portfolio-details">
+              <h4>My Learning Journey</h4>
+              <p>My ongoing educational journey in Computer Science, combining theoretical knowledge with practical skills development.</p>
+              
+              <div class="project-features">
+                <h5>Key Learning Areas:</h5>
+                <ul>
+                  <li>Data Structures & Algorithms</li>
+                  <li>Web Development Fundamentals</li>
+                  <li>Database Management Systems</li>
+                  <li>Object-Oriented Programming</li>
+                  <li>Software Engineering Principles</li>
+                </ul>
+              </div>
+
+              <p><strong>Institution:</strong> University of Gondar</p>
+              <p><strong>Program:</strong> BSc in Computer Science</p>
+              <p><strong>Current Year:</strong> 3rd Year</p>
+              <p><strong>Expected Graduation:</strong> 2026</p>
+
+              <p><strong>Practical Applications:</strong> I continuously apply theoretical concepts through hands-on projects, online courses, and self-study to bridge the gap between academic learning and industry requirements.</p>
+              <span class="close-btn" onclick="closeDetails('details2')">Close Details</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 3: Future Projects -->
+        <div class="portfolio-item">
+          <div class="portfolio-icon"><i class="fas fa-rocket"></i></div>
+          <div class="portfolio-content">
+            <h3>Future Projects</h3>
+            <p>Planning to develop personal projects to apply my skills and build a comprehensive portfolio.</p>
+            <button class="btn" onclick="showDetails('details3')">View Details</button>
+            <div id="details3" class="portfolio-details">
+              <h4>Future Projects Roadmap</h4>
+              <p>A strategic plan for upcoming personal and professional projects to enhance my skills and portfolio.</p>
+              
+              <div class="project-features">
+                <h5>Planned Projects:</h5>
+                <ul>
+                  <li>Task Management Application</li>
+                  <li>E-commerce Website</li>
+                  <li>Personal Blog Platform</li>
+                  <li>Weather App with API Integration</li>
+                  <li>Portfolio Website Enhancements</li>
+                </ul>
+              </div>
+
+              <div class="project-tech">
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">Node.js</span>
+                <span class="tech-tag">MongoDB</span>
+                <span class="tech-tag">APIs</span>
+              </div>
+
+              <p><strong>Timeline:</strong></p>
+              <p>• Short-term (1-3 months): Task Management App</p>
+              <p>• Medium-term (3-6 months): E-commerce Website</p>
+              <p>• Long-term (6+ months): Advanced Web Applications</p>
+
+              <p><strong>Goals:</strong> These projects will help me master full-stack development and build a comprehensive portfolio that demonstrates my capabilities.</p>
+              <span class="close-btn" onclick="closeDetails('details3')">Close Details</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 4: Web Design -->
+        <div class="portfolio-item">
+          <div class="portfolio-icon"><i class="fas fa-palette"></i></div>
+          <div class="portfolio-content">
+            <h3>Web Design</h3>
+            <p>Creating responsive and visually appealing web designs with modern UI/UX principles.</p>
+            <button class="btn" onclick="showDetails('details4')">View Details</button>
+            <div id="details4" class="portfolio-details">
+              <h4>Web Design Projects</h4>
+              <p>Creating modern, responsive web designs with focus on user experience and accessibility standards.</p>
+              
+              <div class="project-features">
+                <h5>Design Principles:</h5>
+                <ul>
+                  <li>Mobile-First Responsive Design</li>
+                  <li>User-Centered Design Approach</li>
+                  <li>Accessibility Compliance (WCAG)</li>
+                  <li>Clean and Modern Aesthetics</li>
+                  <li>Fast Loading Performance</li>
+                </ul>
+              </div>
+
+              <div class="project-tech">
+                <span class="tech-tag">Figma</span>
+                <span class="tech-tag">UI/UX Design</span>
+                <span class="tech-tag">Wireframing</span>
+                <span class="tech-tag">Prototyping</span>
+              </div>
+
+              <p><strong>Design Tools:</strong> Figma, Adobe XD</p>
+              <p><strong>Focus Areas:</strong> UI/UX, Wireframing, Prototyping</p>
+
+              <p><strong>Design Process:</strong> My design process involves research, wireframing, prototyping, and user testing to create interfaces that are not only visually appealing but also intuitive and accessible to all users.</p>
+              <span class="close-btn" onclick="closeDetails('details4')">Close Details</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Item 5: Responsive Websites -->
+        <div class="portfolio-item">
+          <div class="portfolio-icon"><i class="fas fa-mobile-alt"></i></div>
+          <div class="portfolio-content">
+            <h3>Responsive Websites</h3>
+            <p>Developing websites that provide optimal viewing experience across all devices.</p>
+            <button class="btn" onclick="showDetails('details5')">View Details</button>
+            <div id="details5" class="portfolio-details">
+              <h4>Responsive Web Development</h4>
+              <p>Building websites that provide optimal viewing experience across all devices and screen sizes.</p>
+              
+              <div class="project-features">
+                <h5>Responsive Features:</h5>
+                <ul>
+                  <li>Mobile-First Approach</li>
+                  <li>Flexible Grid Layouts</li>
+                  <li>Adaptive Images</li>
+                  <li>Touch-Friendly Interfaces</li>
+                  <li>Cross-Browser Compatibility</li>
+                </ul>
+              </div>
+
+              <div class="project-tech">
+                <span class="tech-tag">CSS Grid</span>
+                <span class="tech-tag">Flexbox</span>
+                <span class="tech-tag">Media Queries</span>
+                <span class="tech-tag">Bootstrap</span>
+              </div>
+
+              <p><strong>Approach:</strong> Mobile-First Development</p>
+              <p><strong>Testing:</strong> Multiple Device Testing</p>
+
+              <p><strong>Responsive Strategy:</strong> I implement responsive design using CSS Grid, Flexbox, and media queries to ensure websites look and function perfectly on devices ranging from 320px mobile screens to 4K desktop displays.</p>
+              <span class="close-btn" onclick="closeDetails('details5')">Close Details</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-cta">
+        <p>I'm continuously working on new projects to enhance my skills and build my portfolio.</p>
+        <a href="contact.html" class="btn" style="padding: 12px 30px;">Work With Me</a>
+      </div>
+    </div>
+  </section>
+  <!-- Footer Section -->
+<footer class="footer">
+    <div class="container">
+        <p>&copy; 2025 Samuel Terefe - 3rd Year CS Student | Designed by Samuel Terefe</p>
+    </div>
+</footer>
+
+  <script>
+    // Mobile menu toggle
+    document.querySelector('.hamburger').addEventListener('click', function() {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+
+    // Close mobile menu when clicking on links
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', function() {
+        document.querySelector('.nav-links').classList.remove('active');
+      });
+    });
+
+    // Show details function
+    function showDetails(id) {
+      // First close any open details
+      document.querySelectorAll('.portfolio-details').forEach(detail => {
+        detail.style.display = 'none';
+      });
+      // Then show the clicked one
+      document.getElementById(id).style.display = 'block';
+    }
+
+    // Close details function
+    function closeDetails(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    // Close details when clicking outside (optional)
+    document.addEventListener('click', function(event) {
+      if (!event.target.closest('.portfolio-content') && !event.target.classList.contains('btn')) {
+        document.querySelectorAll('.portfolio-details').forEach(detail => {
+          detail.style.display = 'none';
+        });
+      }
+    });
+
+    // Projects welcome message typing animation
+    document.addEventListener('DOMContentLoaded', function() {
+      const projectsWelcome = document.getElementById('projectsWelcome');
+      const message = "Welcome to Projects Page!";
+      
+      let i = 0;
+      function typeWriter() {
+        if (i < message.length) {
+          projectsWelcome.innerHTML = message.substring(0, i + 1) + '<span class="cursor"></span>';
+          i++;
+          setTimeout(typeWriter, 100);
+        } else {
+          // Remove cursor when typing is complete
+          projectsWelcome.innerHTML = message;
+        }
+      }
+      
+      // Start typing animation after a short delay
+      setTimeout(typeWriter, 500);
+    });
+    
+  </script>
+</body>
+</html>
